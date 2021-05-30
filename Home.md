@@ -4,17 +4,17 @@
 
 ### Functions
 
-- [getSeed](README.md#getseed)
-- [hash](README.md#hash)
-- [hashBoolean](README.md#hashboolean)
-- [hashFunction](README.md#hashfunction)
-- [hashIterable](README.md#hashiterable)
-- [hashIterableAsMap](README.md#hashiterableasmap)
-- [hashIterableAsSet](README.md#hashiterableasset)
-- [hashNumber](README.md#hashnumber)
-- [hashObject](README.md#hashobject)
-- [hashString](README.md#hashstring)
-- [hashSymbol](README.md#hashsymbol)
+- [getSeed](#getseed)
+- [hash](#hash)
+- [hashBoolean](#hashboolean)
+- [hashFunction](#hashfunction)
+- [hashIterable](#hashiterable)
+- [hashIterableAsMap](#hashiterableasmap)
+- [hashIterableAsSet](#hashiterableasset)
+- [hashNumber](#hashnumber)
+- [hashObject](#hashobject)
+- [hashString](#hashstring)
+- [hashSymbol](#hashsymbol)
 
 ## Functions
 
