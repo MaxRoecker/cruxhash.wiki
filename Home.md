@@ -1,6 +1,4 @@
-cruxhash
-
-# cruxhash
+# CRUXHash
 
 ## Table of contents
 
