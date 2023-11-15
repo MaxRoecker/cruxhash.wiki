@@ -8,6 +8,7 @@
 - [hash](#hash)
 - [hashBigint](#hashbigint)
 - [hashBoolean](#hashboolean)
+- [hashBytes](#hashbytes)
 - [hashEntries](#hashentries)
 - [hashFunction](#hashfunction)
 - [hashNumber](#hashnumber)
@@ -102,6 +103,27 @@ an unsigned integer
 
 ---
 
+### hashBytes
+
+▸ **hashBytes**(`value`, `seed?`): `number`
+
+Hashes a buffer into a unsigned int.
+
+#### Parameters
+
+| Name    | Type              | Default value | Description                   |
+| :------ | :---------------- | :------------ | :---------------------------- |
+| `value` | `ArrayBufferLike` | `undefined`   | the buffer to be hashed       |
+| `seed`  | `number`          | `0`           | a number to start the hashing |
+
+#### Returns
+
+`number`
+
+an unsigned integer
+
+---
+
 ### hashEntries
 
 ▸ **hashEntries**(`value`, `seed?`): `number`
@@ -110,10 +132,10 @@ Hashes an iterable into a unsigned int considering only the entries.
 
 #### Parameters
 
-| Name    | Type                                 | Default value | Description                       |
-| :------ | :----------------------------------- | :------------ | :-------------------------------- |
-| `value` | `Iterable`\<[`unknown`, `unknown`]\> | `undefined`   | the entries iterable to be hashed |
-| `seed`  | `number`                             | `0`           | a number to start the hashing     |
+| Name    | Type                                 | Default value | Description                   |
+| :------ | :----------------------------------- | :------------ | :---------------------------- |
+| `value` | `Iterable`\<[`unknown`, `unknown`]\> | `undefined`   | the iterable to be hashed     |
+| `seed`  | `number`                             | `0`           | a number to start the hashing |
 
 #### Returns
 
@@ -174,10 +196,12 @@ Hashes an object value into a unsigned int considering:
 - If it is `null`, returns a fixed value.
 - If it has a `hashCode`, returns `hash(value.hashCode(), seed)`;
 - If it has an overwritten `valueOf`, returns `hash(value.valueOf(), seed)`;
+- If it is an instance of `ArrayBuffer`, returns `hashBytes(value)`;
+- If `ArrayBuffer.isView(value)` is true, returns `hashBytes(value.buffer)`;
 - If it has a `Symbol.iterator` and:
-  - is an instance of `Set`, returns `hashValues(value, seed)`
-  - is an instance of `Map`, returns `hashEntries(value, seed)`
-  - otherwise, returns `hashSequence(value, seed)`
+  - is an instance of `Set`, returns `hashValues(value, seed)`;
+  - is an instance of `Map`, returns `hashEntries(value, seed)`;
+  - otherwise, returns `hashSequence(value, seed)`.
 - Otherwise, returns `hashEntries(Object.entries(value))`.
 
 To avoid collisions, this methods also considers the `value.constructor.name`
@@ -226,7 +250,7 @@ an unsigned integer
 ▸ **hashString**(`value`, `seed?`): `number`
 
 Hashes a string into a unsigned int considering its Unicode Normalization
-NFC form.
+NFD form.
 
 #### Parameters
 
@@ -272,10 +296,10 @@ Hashes an iterable into a unsigned int considering only the elements.
 
 #### Parameters
 
-| Name    | Type                    | Default value | Description                        |
-| :------ | :---------------------- | :------------ | :--------------------------------- |
-| `value` | `Iterable`\<`unknown`\> | `undefined`   | the elements iterable to be hashed |
-| `seed`  | `number`                | `0`           | a number to start the hashing      |
+| Name    | Type                    | Default value | Description                   |
+| :------ | :---------------------- | :------------ | :---------------------------- |
+| `value` | `Iterable`\<`unknown`\> | `undefined`   | the iterable to be hashed     |
+| `seed`  | `number`                | `0`           | a number to start the hashing |
 
 #### Returns
 
